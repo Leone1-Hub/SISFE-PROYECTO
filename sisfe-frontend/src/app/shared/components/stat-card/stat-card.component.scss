@@ -1,0 +1,126 @@
+:host {
+  --tono: var(--primario);
+  --tono-suave: var(--primario-suave);
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 92px;
+  padding: 18px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-sm);
+  transition: box-shadow 0.15s, transform 0.15s;
+
+  &:hover {
+    box-shadow: var(--sombra);
+  }
+}
+
+:host(.tono-exito) {
+  --tono: var(--exito);
+  --tono-suave: var(--exito-suave);
+}
+
+:host(.tono-aviso) {
+  --tono: var(--riesgo-moderado-marca);
+  --tono-suave: var(--riesgo-moderado-suave);
+}
+
+:host(.tono-naranja) {
+  --tono: var(--riesgo-severo-marca);
+  --tono-suave: var(--riesgo-severo-suave);
+}
+
+:host(.tono-peligro) {
+  --tono: var(--peligro);
+  --tono-suave: var(--peligro-suave);
+}
+
+:host(.tono-bajo) {
+  --tono: var(--riesgo-bajo-marca);
+  --tono-suave: var(--riesgo-bajo-suave);
+}
+
+:host(.tono-moderado) {
+  --tono: var(--riesgo-moderado-marca);
+  --tono-suave: var(--riesgo-moderado-suave);
+}
+
+:host(.tono-severo) {
+  --tono: var(--riesgo-severo-marca);
+  --tono-suave: var(--riesgo-severo-suave);
+}
+
+:host(.tono-critico) {
+  --tono: var(--riesgo-critico-marca);
+  --tono-suave: var(--riesgo-critico-suave);
+}
+
+:host(.tono-neutro) {
+  --tono: var(--gris);
+  --tono-suave: var(--superficie-alt);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  color: var(--tono);
+  background: var(--tono-suave);
+  border-radius: 14px;
+
+  app-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titulo {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--gris);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+strong {
+  overflow: hidden;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--tinta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+small {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:host-context(.modo-daltonismo) .icono {
+  color: #fff;
+  background: var(--tono);
+  border: 2px solid var(--tinta);
+}
+
+:host-context(.modo-daltonismo) small {
+  color: var(--tinta);
+}

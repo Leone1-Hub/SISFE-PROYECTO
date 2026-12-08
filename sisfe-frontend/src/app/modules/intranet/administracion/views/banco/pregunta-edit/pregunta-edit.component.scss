@@ -1,0 +1,61 @@
+.bloque {
+  border-left: 4px solid var(--primario);
+}
+
+.paso {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primario);
+  border-radius: 50%;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 120px 36px;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.encabezado {
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--tinta);
+
+  b {
+    color: var(--peligro);
+  }
+}
+
+.indice {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  font-weight: 700;
+  color: var(--gris);
+}
+
+.fila .btn {
+  margin-top: 4px;
+}
+
+.agregar {
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .fila {
+    grid-template-columns: minmax(0, 1fr) 84px 36px;
+  }
+
+  .indice,
+  .encabezado span:first-child {
+    display: none;
+  }
+}

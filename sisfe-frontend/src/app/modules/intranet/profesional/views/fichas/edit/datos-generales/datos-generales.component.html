@@ -1,0 +1,54 @@
+<div class="rejilla c3" [formGroup]="grupo()">
+  <app-form-field etiqueta="Nombres" campoId="nombres" [requerido]="true" [control]="control('nombres')" [mensajes]="{ required: 'Ingrese los nombres' }">
+    <input id="nombres" class="control" formControlName="nombres" />
+  </app-form-field>
+
+  <app-form-field etiqueta="Apellidos" campoId="apellidos" [requerido]="true" [control]="control('apellidos')" [mensajes]="{ required: 'Ingrese los apellidos' }">
+    <input id="apellidos" class="control" formControlName="apellidos" />
+  </app-form-field>
+
+  <app-form-field etiqueta="DNI" campoId="dni" [requerido]="true" [control]="control('dni')" [mensajes]="mensajes.dni" ayuda="8 dígitos">
+    <input id="dni" class="control" appSoloNumeros maxlength="8" formControlName="dni" />
+  </app-form-field>
+
+  <app-form-field etiqueta="Fecha de nacimiento" campoId="fechaNacimiento" [requerido]="true" [control]="control('fechaNacimiento')">
+    <input id="fechaNacimiento" class="control" type="date" [max]="hoy" formControlName="fechaNacimiento" />
+  </app-form-field>
+
+  <app-form-field etiqueta="Edad" campoId="edad" ayuda="Se calcula con la fecha de nacimiento">
+    <input id="edad" class="control" readonly [value]="control('fechaNacimiento').value | edad" />
+  </app-form-field>
+
+  <app-form-field etiqueta="Sexo" campoId="sexo" [requerido]="true" [control]="control('sexo')">
+    <select id="sexo" class="control" formControlName="sexo">
+      @for (sexo of sexos; track sexo) {
+        <option [value]="sexo">{{ sexo }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <app-form-field etiqueta="Nivel educativo" campoId="nivelEducativo" [requerido]="true" [control]="control('nivelEducativo')">
+    <select id="nivelEducativo" class="control" formControlName="nivelEducativo">
+      @for (nivel of nivelesEducativos; track nivel) {
+        <option [value]="nivel">{{ nivel }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <app-form-field etiqueta="Institución educativa" campoId="institucionId" [requerido]="true" [control]="institucion()" [mensajes]="{ required: 'Seleccione la institución educativa' }" class="ancho2">
+    <select id="institucionId" class="control" [formControl]="institucion()">
+      <option [ngValue]="null">Seleccionar</option>
+      @for (i of instituciones(); track i.id) {
+        <option [ngValue]="i.id">{{ i.nombre }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <app-form-field etiqueta="Dirección actual" campoId="direccion" [control]="control('direccion')" class="ancho2">
+    <input id="direccion" class="control" formControlName="direccion" />
+  </app-form-field>
+
+  <app-form-field etiqueta="Teléfono de contacto" campoId="telefono" [control]="control('telefono')" [mensajes]="mensajes.telefono" ayuda="9 dígitos (opcional)">
+    <input id="telefono" class="control" appSoloNumeros maxlength="9" formControlName="telefono" />
+  </app-form-field>
+</div>

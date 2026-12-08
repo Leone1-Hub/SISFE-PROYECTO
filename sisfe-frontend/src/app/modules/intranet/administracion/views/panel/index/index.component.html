@@ -1,0 +1,52 @@
+<app-page-header etiqueta="Administración" titulo="Panel de control" subtitulo="Resumen general del estado del sistema" />
+
+@if (resumen(); as r) {
+  <section class="cuadricula-stats">
+    <app-stat-card titulo="Total de fichas" [valor]="r.totalFichas" icono="ficha" />
+    <app-stat-card titulo="Fichas en borrador" [valor]="r.pendientes" icono="reloj" tono="aviso" />
+    <app-stat-card titulo="Casos graves" [valor]="r.casosGraves" icono="escudo" tono="peligro" detalle="Severos o críticos" />
+    <app-stat-card titulo="Puntaje promedio" [valor]="r.puntajePromedio" icono="tendencia" tono="exito" [detalle]="'Máx. ' + r.puntajeMaximo + ' · Mín. ' + r.puntajeMinimo" />
+  </section>
+
+  <section class="columnas">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">
+        <app-icon nombre="grafico" />
+        <h3>Fichas por nivel de riesgo</h3>
+        <span class="espacio"></span>
+        <small>{{ r.completas }} fichas completas</small>
+      </div>
+      <app-risk-distribution [niveles]="r.porNivel" />
+    </div>
+
+    <div class="tarjeta accesos">
+      <div class="tarjeta-titulo">
+        <app-icon nombre="panel" />
+        <h3>Accesos rápidos</h3>
+      </div>
+      <a routerLink="/admin/usuarios" class="acceso">
+        <span class="icono"><app-icon nombre="usuarios" /></span>
+        <span><strong>Usuarios del sistema</strong><small>{{ r.totalProfesionales }} profesionales · {{ r.totalAdministradores }} administradores</small></span>
+        <app-icon nombre="derecha" class="flecha" />
+      </a>
+      <a routerLink="/admin/instituciones" class="acceso">
+        <span class="icono"><app-icon nombre="institucion" /></span>
+        <span><strong>Instituciones educativas</strong><small>{{ r.totalInstituciones }} registradas</small></span>
+        <app-icon nombre="derecha" class="flecha" />
+      </a>
+      <a routerLink="/admin/banco" class="acceso">
+        <span class="icono"><app-icon nombre="banco" /></span>
+        <span><strong>Banco de preguntas</strong><small>{{ r.totalDimensiones }} dimensiones · {{ r.totalPreguntas }} preguntas</small></span>
+        <app-icon nombre="derecha" class="flecha" />
+      </a>
+    </div>
+  </section>
+
+  <section class="recientes">
+    <div class="encabezado-seccion">
+      <app-icon nombre="reloj" />
+      <h3>Actividad reciente</h3>
+    </div>
+    <app-fichas-table [fichas]="r.recientes" rutaBase="/admin/fichas" [mostrarProfesional]="true" mensajeVacio="Aún no se registran fichas en el sistema." />
+  </section>
+}

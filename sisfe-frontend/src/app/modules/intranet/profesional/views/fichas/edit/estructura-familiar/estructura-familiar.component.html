@@ -1,0 +1,52 @@
+<div class="lista">
+  @for (grupo of integrantes().controls; track grupo; let i = $index) {
+    <article class="integrante" [formGroup]="grupo">
+      <header>
+        <span class="numero">{{ i + 1 }}</span>
+        <strong>Integrante {{ i + 1 }}</strong>
+        <span class="espacio"></span>
+        <button type="button" class="btn btn-chico btn-fantasma quitar" (click)="quitar(i)" [attr.aria-label]="'Quitar integrante ' + (i + 1)">
+          <app-icon nombre="eliminar" /> Quitar
+        </button>
+      </header>
+      <div class="campos">
+        <app-form-field etiqueta="Nombre y apellidos" [requerido]="true" [control]="grupo.controls.nombre" [mensajes]="{ required: 'Ingrese el nombre' }" class="nombre">
+          <input class="control" formControlName="nombre" [attr.aria-label]="'Nombre del integrante ' + (i + 1)" />
+        </app-form-field>
+        <app-form-field etiqueta="Parentesco" [requerido]="true" [control]="grupo.controls.parentesco">
+          <select class="control" formControlName="parentesco" [attr.aria-label]="'Parentesco del integrante ' + (i + 1)">
+            @for (p of parentescos; track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+          </select>
+        </app-form-field>
+        <app-form-field etiqueta="Edad" [control]="grupo.controls.edad">
+          <input class="control" type="number" min="0" max="120" formControlName="edad" [attr.aria-label]="'Edad del integrante ' + (i + 1)" />
+        </app-form-field>
+        <app-form-field etiqueta="Ocupación" [control]="grupo.controls.ocupacion">
+          <input class="control" formControlName="ocupacion" [attr.aria-label]="'Ocupación del integrante ' + (i + 1)" />
+        </app-form-field>
+        <app-form-field etiqueta="Ingresos (S/)" [control]="grupo.controls.ingresos">
+          <input class="control" type="number" min="0" step="0.01" formControlName="ingresos" [attr.aria-label]="'Ingresos del integrante ' + (i + 1)" />
+        </app-form-field>
+      </div>
+    </article>
+  } @empty {
+    <div class="vacio">
+      <app-icon nombre="familia" />
+      <p>Todavía no hay integrantes registrados. Agregue al menos uno.</p>
+    </div>
+  }
+</div>
+
+@if (errorIntegrantes(); as error) {
+  <p class="error" role="alert"><app-icon nombre="alerta" /> {{ error }}</p>
+}
+
+<div class="pie">
+  <button type="button" class="btn" (click)="agregar()"><app-icon nombre="mas" /> Agregar integrante</button>
+  <span class="resumen">
+    Integrantes: <strong>{{ integrantes().length }}</strong>
+    · Ingreso familiar: <strong>S/ {{ totalIngresos().toFixed(2) }}</strong>
+  </span>
+</div>

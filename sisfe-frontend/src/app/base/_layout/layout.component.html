@@ -1,0 +1,10 @@
+<app-aside class="no-imprimir" [class.abierto]="menuAbierto()" />
+@if (menuAbierto()) {
+  <div class="velo no-imprimir" (click)="menuAbierto.set(false)"></div>
+}
+<div class="principal">
+  <app-header class="no-imprimir" (alternarMenu)="menuAbierto.set(!menuAbierto())" />
+  <main class="contenido">
+    <router-outlet />
+  </main>
+</div>

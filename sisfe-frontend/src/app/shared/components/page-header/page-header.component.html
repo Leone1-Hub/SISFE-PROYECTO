@@ -1,0 +1,12 @@
+<div class="textos">
+  @if (etiqueta()) {
+    <span class="etiqueta">{{ etiqueta() }}</span>
+  }
+  <h1>{{ titulo() }} <ng-content select="[titulo-extra]" /></h1>
+  @if (subtitulo()) {
+    <p>{{ subtitulo() }}</p>
+  }
+</div>
+<div class="acciones no-imprimir">
+  <ng-content />
+</div>

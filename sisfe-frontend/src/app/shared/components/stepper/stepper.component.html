@@ -1,0 +1,17 @@
+<ol aria-label="Progreso de la ficha">
+  @for (paso of pasos(); track $index; let i = $index) {
+    <li
+      [class.hecho]="i < actual()"
+      [class.actual]="i === actual()"
+      [class.navegable]="i <= maximoAlcanzado() && i !== actual()"
+      [attr.aria-current]="i === actual() ? 'step' : null"
+    >
+      <button type="button" (click)="irA(i)" [disabled]="i > maximoAlcanzado()" [attr.aria-label]="'Paso ' + (i + 1) + ': ' + paso">
+        <span class="circulo">
+          @if (i < actual()) { <app-icon nombre="check" /> } @else { {{ i + 1 }} }
+        </span>
+        <span class="nombre" [title]="paso">{{ paso }}</span>
+      </button>
+    </li>
+  }
+</ol>

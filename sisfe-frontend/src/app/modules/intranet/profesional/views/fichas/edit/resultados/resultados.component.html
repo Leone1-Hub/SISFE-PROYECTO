@@ -1,0 +1,21 @@
+@if (evaluacion(); as e) {
+  <app-evaluacion-resumen [evaluacion]="e" [editable]="true" (editar)="editar.emit($event)" />
+
+  <h3 class="titulo-escala">Escala de semaforización <small>(porcentaje del puntaje máximo)</small></h3>
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <tbody>
+        @for (rango of escala(); track rango.nivel) {
+          <tr [class.actual]="rango.nivel === e.nivel">
+            <td><app-risk-badge [nivel]="rango.nivel" /></td>
+            <td class="rango">{{ rango.desde }}% a {{ rango.hasta }}%</td>
+            <td>{{ rango.accion }}</td>
+            <td class="marca">{{ rango.nivel === e.nivel ? 'Esta ficha' : '' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="calculando">Calculando el puntaje de riesgo…</p>
+}

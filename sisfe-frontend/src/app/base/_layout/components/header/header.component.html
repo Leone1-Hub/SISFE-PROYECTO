@@ -1,0 +1,32 @@
+<button type="button" class="btn btn-fantasma btn-icono menu" (click)="alternarMenu.emit()" aria-label="Abrir menú">
+  <app-icon nombre="menu" />
+</button>
+
+<div class="titulo">
+  <strong>Sistema de Información Sociofamiliar y Económica</strong>
+</div>
+
+<app-boton-daltonismo class="no-imprimir" />
+
+<div class="perfil">
+  <button type="button" class="disparador" (click)="desplegado.set(!desplegado())" [attr.aria-expanded]="desplegado()" aria-haspopup="menu">
+    <span class="datos">
+      <strong>{{ nombre() }}</strong>
+      <small>{{ rol() }}</small>
+    </span>
+    <span class="avatar">{{ usuario()?.iniciales }}</span>
+    <app-icon nombre="abajo" class="flecha" />
+  </button>
+
+  @if (desplegado()) {
+    <div class="desplegable" role="menu">
+      <div class="cabecera">
+        <strong>{{ nombre() }}</strong>
+        <small>{{ usuario()?.correo }}</small>
+      </div>
+      <button type="button" role="menuitem" class="salir" (click)="salir()">
+        <app-icon nombre="salir" /> Cerrar sesión
+      </button>
+    </div>
+  }
+</div>

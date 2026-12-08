@@ -1,0 +1,25 @@
+<p class="avance">{{ respondidas() }} de {{ dimension().preguntas.length }} preguntas respondidas</p>
+
+<div [formGroup]="respuestas()">
+  @for (pregunta of dimension().preguntas; track pregunta.id; let n = $index) {
+    <fieldset class="pregunta" [class.con-error]="conError(pregunta.id)">
+      <legend>
+        <span class="numero">{{ n + 1 }}</span>
+        {{ pregunta.enunciado }} <b aria-hidden="true">*</b>
+      </legend>
+      <div class="opciones">
+        @for (alternativa of pregunta.alternativas; track alternativa.id) {
+          <label class="opcion" [class.elegida]="control(pregunta.id)?.value === alternativa.id">
+            <input type="radio" [formControlName]="'' + pregunta.id" [value]="alternativa.id" />
+            <span>{{ alternativa.texto }}</span>
+          </label>
+        }
+      </div>
+      @if (conError(pregunta.id)) {
+        <p class="error" role="alert"><app-icon nombre="alerta" /> Seleccione una alternativa</p>
+      }
+    </fieldset>
+  } @empty {
+    <p class="vacio">Esta dimensión no tiene preguntas en el banco. Puede continuar al siguiente paso.</p>
+  }
+</div>

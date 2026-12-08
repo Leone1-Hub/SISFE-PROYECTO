@@ -1,0 +1,27 @@
+<div class="marca">
+  <span class="logo"><app-icon nombre="grafico" /></span>
+  <div>
+    <strong>SISFE</strong>
+    <small>Riesgo sociofamiliar</small>
+  </div>
+</div>
+
+<nav aria-label="Menú principal">
+  @for (grupo of grupos(); track grupo.titulo) {
+    <span class="grupo">{{ grupo.titulo }}</span>
+    @for (enlace of grupo.enlaces; track enlace.ruta) {
+      <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: !!enlace.exacto }">
+        <app-icon [nombre]="enlace.icono" />
+        <span>{{ enlace.texto }}</span>
+      </a>
+    }
+  }
+</nav>
+
+<div class="ayuda">
+  <app-icon nombre="ayuda" />
+  <div>
+    <strong>¿Necesita ayuda?</strong>
+    <small>Comuníquese con el administrador del sistema.</small>
+  </div>
+</div>

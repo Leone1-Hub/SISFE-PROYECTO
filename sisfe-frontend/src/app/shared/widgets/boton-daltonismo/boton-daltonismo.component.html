@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="boton"
+  [class.activo]="accesibilidad.daltonismo()"
+  [attr.aria-pressed]="accesibilidad.daltonismo()"
+  (click)="accesibilidad.alternarDaltonismo()"
+  title="Cambia los colores a una paleta segura para daltonismo y agrega formas y patrones a los niveles de riesgo"
+>
+  <app-icon nombre="daltonismo" />
+  <span class="texto">Modo daltonismo</span>
+  <span class="interruptor" aria-hidden="true"><span></span></span>
+  <span class="estado">{{ accesibilidad.daltonismo() ? 'Activado' : 'Desactivado' }}</span>
+</button>

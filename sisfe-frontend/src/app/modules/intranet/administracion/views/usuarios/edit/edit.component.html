@@ -1,0 +1,95 @@
+<app-page-header
+  etiqueta="Usuarios del sistema"
+  [titulo]="esEdicion ? 'Editar usuario' : 'Nuevo usuario'"
+  subtitulo="Complete los datos de acceso, el rol y la información personal"
+/>
+
+<form class="tarjeta" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <p class="leyenda-obligatorio">Los campos marcados con <b>*</b> son obligatorios.</p>
+
+  <div class="seccion-form"><app-icon nombre="candado" />Acceso y rol</div>
+  <div class="rejilla c3">
+    <app-form-field etiqueta="Correo electrónico" campoId="correo" [requerido]="true" [control]="form.controls.correo" [mensajes]="mensajes.correo" ayuda="Se usará para iniciar sesión">
+      <input id="correo" class="control" type="email" formControlName="correo" placeholder="nombre@institucion.pe" />
+    </app-form-field>
+
+    <app-form-field
+      etiqueta="Contraseña"
+      campoId="clave"
+      [requerido]="!esEdicion"
+      [control]="form.controls.clave"
+      [mensajes]="mensajes.clave"
+      [ayuda]="esEdicion ? 'Déjela vacía para mantener la actual' : 'Mínimo 8 caracteres'"
+    >
+      <div class="con-accion">
+        <input id="clave" class="control" [type]="verClave() ? 'text' : 'password'" formControlName="clave" autocomplete="new-password" />
+        <button type="button" class="btn btn-fantasma btn-chico btn-icono accion" (click)="verClave.set(!verClave())" [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+          <app-icon [nombre]="verClave() ? 'ojo-cerrado' : 'ver'" />
+        </button>
+      </div>
+    </app-form-field>
+
+    <app-form-field etiqueta="Rol del usuario" campoId="rol" [requerido]="true" [control]="form.controls.rol">
+      <select id="rol" class="control" formControlName="rol">
+        <option [value]="roles.PROFESIONAL">Profesional</option>
+        <option [value]="roles.ADMINISTRADOR">Administrador</option>
+      </select>
+    </app-form-field>
+  </div>
+
+  <div class="seccion-form"><app-icon nombre="usuario" />Información personal</div>
+  <div class="rejilla c3">
+    <app-form-field etiqueta="Nombres" campoId="nombres" [requerido]="true" [control]="form.controls.nombres">
+      <input id="nombres" class="control" formControlName="nombres" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Apellidos" campoId="apellidos" [requerido]="true" [control]="form.controls.apellidos">
+      <input id="apellidos" class="control" formControlName="apellidos" />
+    </app-form-field>
+
+    <app-form-field etiqueta="DNI" campoId="dni" [requerido]="true" [control]="form.controls.dni" [mensajes]="mensajes.dni" ayuda="8 dígitos">
+      <input id="dni" class="control" appSoloNumeros maxlength="8" formControlName="dni" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Fecha de nacimiento" campoId="fechaNacimiento" [requerido]="true" [control]="form.controls.fechaNacimiento">
+      <input id="fechaNacimiento" class="control" type="date" formControlName="fechaNacimiento" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Edad" campoId="edad" ayuda="Se calcula con la fecha de nacimiento">
+      <input id="edad" class="control" readonly [value]="form.controls.fechaNacimiento.value | edad" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Teléfono / celular" campoId="telefono" [requerido]="true" [control]="form.controls.telefono" [mensajes]="mensajes.telefono" ayuda="9 dígitos">
+      <input id="telefono" class="control" appSoloNumeros maxlength="9" formControlName="telefono" />
+    </app-form-field>
+  </div>
+
+  @if (esProfesional) {
+    <div class="seccion-form"><app-icon nombre="ficha" />Datos profesionales</div>
+    <div class="rejilla c3">
+      <app-form-field etiqueta="Especialidad" campoId="especialidad" [requerido]="true" [control]="form.controls.especialidad" [mensajes]="{ required: 'Ingrese la especialidad' }">
+        <input id="especialidad" class="control" formControlName="especialidad" placeholder="Ej. Trabajadora social" />
+      </app-form-field>
+
+      <app-form-field etiqueta="Código de colegiatura" campoId="colegiatura" [control]="form.controls.colegiatura">
+        <input id="colegiatura" class="control" formControlName="colegiatura" />
+      </app-form-field>
+
+      <app-form-field etiqueta="Institución asignada" campoId="institucionId" [control]="form.controls.institucionId">
+        <select id="institucionId" class="control" formControlName="institucionId">
+          <option [ngValue]="null">Sin asignar</option>
+          @for (i of instituciones(); track i.id) {
+            <option [ngValue]="i.id">{{ i.nombre }}</option>
+          }
+        </select>
+      </app-form-field>
+    </div>
+  }
+
+  <div class="barra-acciones">
+    <a class="btn" routerLink="/admin/usuarios">Cancelar</a>
+    <button class="btn btn-primario" type="submit" [disabled]="guardando() || cargando()">
+      <app-icon nombre="guardar" /> {{ guardando() ? 'Guardando…' : 'Guardar' }}
+    </button>
+  </div>
+</form>

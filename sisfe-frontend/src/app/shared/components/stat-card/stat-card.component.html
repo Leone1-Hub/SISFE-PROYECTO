@@ -1,0 +1,8 @@
+<div class="icono"><app-icon [nombre]="icono()" /></div>
+<div class="contenido">
+  <span class="titulo">{{ titulo() }}</span>
+  <strong>{{ valor() }}</strong>
+  @if (detalle()) {
+    <small>{{ detalle() }}</small>
+  }
+</div>

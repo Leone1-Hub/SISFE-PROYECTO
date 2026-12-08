@@ -1,0 +1,63 @@
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Estudiante</th>
+        <th>Institución</th>
+        @if (mostrarProfesional()) { <th>Profesional</th> }
+        <th class="derecha">Puntaje</th>
+        <th>Riesgo</th>
+        <th class="derecha">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (f of fichas(); track f.id) {
+        <tr>
+          <td>
+            {{ (f.fechaFinalizacion ?? f.fechaActualizacion) | fecha }}
+            <span class="secundario">N.º {{ f.id }}</span>
+          </td>
+          <td>
+            <span class="principal">{{ f.estudiante || 'Sin nombre' }}</span>
+            <span class="secundario">DNI {{ f.dni || '—' }}</span>
+          </td>
+          <td>{{ f.institucion || '—' }}</td>
+          @if (mostrarProfesional()) { <td>{{ f.profesional }}</td> }
+          <td class="derecha">
+            @if (f.puntajeTotal !== undefined && f.puntajeTotal !== null) {
+              <strong>{{ f.puntajeTotal }}</strong><span class="de"> / {{ f.puntajeMaximo }}</span>
+            } @else {
+              <span class="de">—</span>
+            }
+          </td>
+          <td><app-risk-badge [nivel]="f.nivelRiesgo" /></td>
+          <td>
+            <div class="acciones">
+              @if (f.estado === 'PENDIENTE' && editable()) {
+                <a class="btn btn-chico btn-primario" [routerLink]="[rutaBase(), f.id, 'continuar']">
+                  <app-icon nombre="borrador" /> Continuar
+                </a>
+                <button type="button" class="btn btn-chico btn-icono btn-peligro-borde" (click)="descartar.emit(f)" aria-label="Descartar borrador">
+                  <app-icon nombre="eliminar" />
+                </button>
+              } @else if (f.estado === 'COMPLETA') {
+                <a class="btn btn-chico" [routerLink]="[rutaBase(), f.id]">
+                  <app-icon nombre="ver" /> Ver
+                </a>
+              } @else {
+                <span class="de">En borrador</span>
+              }
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="mostrarProfesional() ? 7 : 6">
+            <app-empty-state icono="ficha" titulo="Sin fichas" [mensaje]="mensajeVacio()" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

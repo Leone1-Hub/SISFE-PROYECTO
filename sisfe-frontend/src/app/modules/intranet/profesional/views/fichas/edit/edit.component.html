@@ -1,0 +1,63 @@
+<app-page-header etiqueta="Ficha sociofamiliar" titulo="Evaluación de riesgo social" subtitulo="Complete cada sección y avance con «Siguiente». Puede guardar un borrador en cualquier momento.">
+  <button type="button" class="btn" (click)="guardarYSalir()" [disabled]="guardando() || cargando()">
+    <app-icon nombre="guardar" /> Guardar borrador
+  </button>
+</app-page-header>
+
+@if (!cargando()) {
+  <app-stepper [pasos]="pasos()" [actual]="paso()" [maximoAlcanzado]="maximoAlcanzado()" (seleccionar)="irA($event)" />
+}
+
+<section class="tarjeta">
+  <header class="encabezado-paso">
+    <div>
+      <h2>{{ pasos()[paso()] }}</h2>
+      <small>{{ descripcion() }}</small>
+    </div>
+    <div class="contador">
+      <span>Paso {{ paso() + 1 }} de {{ pasos().length }}</span>
+      <div class="progreso"><div [style.width.%]="progreso()"></div></div>
+    </div>
+  </header>
+
+  @if (cargando()) {
+    <p class="cargando">Cargando ficha…</p>
+  } @else {
+    @switch (paso()) {
+      @case (0) {
+        <app-datos-generales [grupo]="form.controls.estudiante" [institucion]="form.controls.institucionId" [instituciones]="instituciones()" />
+      }
+      @case (1) {
+        <app-estructura-familiar [integrantes]="form.controls.integrantes" />
+      }
+      @default {
+        @if (dimensionActual(); as dimension) {
+          <app-dimension-paso [dimension]="dimension" [respuestas]="form.controls.respuestas" />
+        } @else {
+          <app-resultados [evaluacion]="evaluacion()" [rangos]="rangos()" (editar)="editarDimension($event)" />
+        }
+      }
+    }
+  }
+
+  <footer class="barra-acciones">
+    <button type="button" class="btn btn-fantasma" (click)="salir()">
+      <app-icon nombre="cerrar" /> Salir
+    </button>
+    <span class="espacio"></span>
+    @if (paso() > 0) {
+      <button type="button" class="btn" (click)="irA(paso() - 1)">
+        <app-icon nombre="izquierda" /> Anterior
+      </button>
+    }
+    @if (esResultados()) {
+      <button type="button" class="btn btn-primario" (click)="finalizar()" [disabled]="guardando() || !evaluacion()">
+        <app-icon nombre="check" /> {{ guardando() ? 'Guardando…' : 'Finalizar y guardar' }}
+      </button>
+    } @else {
+      <button type="button" class="btn btn-primario" (click)="siguiente()" [disabled]="cargando()">
+        {{ paso() === pasos().length - 2 ? 'Ver resultados' : 'Siguiente' }} <app-icon nombre="derecha" />
+      </button>
+    }
+  </footer>
+</section>

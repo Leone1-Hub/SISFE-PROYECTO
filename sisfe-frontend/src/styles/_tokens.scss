@@ -1,0 +1,93 @@
+:root {
+  --primario: #2563eb;
+  --primario-oscuro: #1d4ed8;
+  --primario-suave: #eff6ff;
+  --primario-borde: #bfdbfe;
+  --tinta: #0f172a;
+  --texto: #334155;
+  --gris: #526175;
+  --gris-claro: #94a3b8;
+  --borde: #e2e8f0;
+  --borde-fuerte: #cbd5e1;
+  --fondo: #f4f6fb;
+  --superficie: #ffffff;
+  --superficie-alt: #f8fafc;
+  --exito: #16a34a;
+  --exito-oscuro: #15803d;
+  --exito-suave: #dcfce7;
+  --exito-borde: #bbf7d0;
+  --peligro: #dc2626;
+  --peligro-oscuro: #b91c1c;
+  --peligro-suave: #fef2f2;
+  --peligro-borde: #fecaca;
+  --aviso: #f59e0b;
+  --aviso-suave: #fffbeb;
+  --riesgo-bajo: #22c55e;
+  --riesgo-bajo-suave: #dcfce7;
+  --riesgo-bajo-marca: #16a34a;
+  --riesgo-moderado: #eab308;
+  --riesgo-moderado-suave: #fef9c3;
+  --riesgo-moderado-marca: #ca8a04;
+  --riesgo-severo: #f97316;
+  --riesgo-severo-suave: #ffedd5;
+  --riesgo-severo-marca: #ea580c;
+  --riesgo-critico: #dc2626;
+  --riesgo-critico-suave: #fee2e2;
+  --riesgo-critico-marca: #dc2626;
+  // Patrones de relleno por nivel: solo se activan en el modo daltonismo
+  --patron-bajo: none;
+  --patron-moderado: none;
+  --patron-severo: none;
+  --patron-critico: none;
+  --contorno-relleno: transparent;
+  --lateral: #0b1530;
+  --lateral-texto: #a8b3cf;
+  --lateral-activo: #1e3a8a;
+  --radio-sm: 8px;
+  --radio: 12px;
+  --radio-lg: 18px;
+  --sombra-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --sombra: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --sombra-lg: 0 24px 60px rgba(15, 23, 42, 0.22);
+  --fuente: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --ancho-lateral: 264px;
+  --alto-cabecera: 72px;
+}
+
+// Paleta segura para daltonismo (Okabe-Ito): distinguible en protanopía, deuteranopía y tritanopía.
+// Además del color, cada nivel de riesgo recibe una forma y un patrón propios (WCAG 2.1 · 1.4.1).
+// El par verde/rojo (el que más se confunde) se reemplaza por azul/naranja.
+:root.modo-daltonismo {
+  --texto: #1e293b;
+  --gris: #3f4b5c;
+  --borde: #cbd5e1;
+  --borde-fuerte: #8a97ab;
+  --exito: #005a8c;
+  --exito-oscuro: #00456b;
+  --exito-suave: #dcedf8;
+  --exito-borde: #9ccbe8;
+  --peligro: #c05000;
+  --peligro-oscuro: #8f3c00;
+  --peligro-suave: #fdebdc;
+  --peligro-borde: #f5b98a;
+  --aviso: #e69f00;
+  --aviso-suave: #fdf3d8;
+  --riesgo-bajo: #0072b2;
+  --riesgo-bajo-suave: #dcedf8;
+  --riesgo-bajo-marca: #0072b2;
+  --riesgo-moderado: #f0e442;
+  --riesgo-moderado-suave: #fbf7c9;
+  --riesgo-moderado-marca: #7a6a00;
+  --riesgo-severo: #e69f00;
+  --riesgo-severo-suave: #fcebc7;
+  --riesgo-severo-marca: #a35f00;
+  --riesgo-critico: #882255;
+  --riesgo-critico-suave: #f3dce8;
+  --riesgo-critico-marca: #882255;
+  --patron-moderado: repeating-linear-gradient(45deg, rgba(15, 23, 42, 0.5) 0 2px, transparent 2px 7px);
+  --patron-severo: repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.55) 0 2px, transparent 2px 6px);
+  --patron-critico:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.6) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.6) 0 2px, transparent 2px 7px);
+  --contorno-relleno: rgba(15, 23, 42, 0.6);
+}

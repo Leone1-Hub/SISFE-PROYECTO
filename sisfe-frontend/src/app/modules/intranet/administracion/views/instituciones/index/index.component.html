@@ -1,0 +1,53 @@
+<app-page-header etiqueta="Configuración" titulo="Instituciones educativas" subtitulo="Colegios, universidades y centros registrados">
+  <a class="btn btn-primario" routerLink="/admin/instituciones/nueva"><app-icon nombre="mas" /> Nueva institución</a>
+</app-page-header>
+
+<div class="barra-filtros">
+  <app-search-box placeholder="Buscar por nombre o código modular" [(valor)]="texto" />
+  <span class="espacio"></span>
+  <small>{{ filtrados().length }} de {{ items().length }} instituciones</small>
+</div>
+
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Código modular</th>
+        <th>Institución</th>
+        <th>Contacto</th>
+        <th class="derecha">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (i of filtrados(); track i.id) {
+        <tr>
+          <td><span class="chip">{{ i.codigoModular }}</span></td>
+          <td>
+            <span class="principal">{{ i.nombre }}</span>
+            <span class="secundario">{{ i.direccion }}</span>
+          </td>
+          <td>
+            {{ i.contacto }}
+            <span class="secundario">{{ i.correo }} · {{ i.telefono }}</span>
+          </td>
+          <td>
+            <div class="acciones">
+              <a class="btn btn-chico btn-icono" [routerLink]="['/admin/instituciones', i.id]" aria-label="Editar institución" title="Editar">
+                <app-icon nombre="editar" />
+              </a>
+              <button type="button" class="btn btn-chico btn-icono btn-peligro-borde" (click)="eliminar(i)" aria-label="Eliminar institución" title="Eliminar">
+                <app-icon nombre="eliminar" />
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">
+            <app-empty-state icono="institucion" [titulo]="cargando() ? 'Cargando instituciones…' : 'Sin instituciones'" [mensaje]="cargando() ? '' : 'No hay instituciones que coincidan con la búsqueda.'" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

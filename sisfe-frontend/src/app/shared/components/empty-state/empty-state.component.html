@@ -1,0 +1,6 @@
+<div class="icono"><app-icon [nombre]="icono()" /></div>
+<strong>{{ titulo() }}</strong>
+@if (mensaje()) {
+  <p>{{ mensaje() }}</p>
+}
+<ng-content />

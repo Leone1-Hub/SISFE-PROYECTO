@@ -1,0 +1,156 @@
+@use 'variables' as *;
+
+.dimension {
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-sm);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 10px;
+  background: var(--superficie-alt);
+}
+
+.alternar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 6px;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.letra {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: 10px;
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    color: var(--tinta);
+  }
+
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.flecha {
+  width: 18px;
+  height: 18px;
+  color: var(--gris);
+  transition: transform 0.2s;
+
+  &.girada {
+    transform: rotate(-90deg);
+  }
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.preguntas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px 16px 20px;
+    border-top: 1px solid var(--borde);
+  }
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primario-oscuro);
+  background: var(--primario-suave);
+  border-radius: 50%;
+}
+
+.cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.enunciado {
+  display: block;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--tinta);
+}
+
+.alternativas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.alternativa {
+  padding: 3px 10px;
+  font-size: 14px;
+  color: var(--texto);
+  background: var(--superficie-alt);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+
+  b {
+    margin-left: 4px;
+    color: var(--primario-oscuro);
+  }
+}
+
+.peligro {
+  color: var(--peligro);
+}
+
+.sin-preguntas {
+  color: var(--gris);
+
+  a {
+    font-weight: 600;
+  }
+}
+
+@media (max-width: $movil) {
+  .chip {
+    display: none;
+  }
+}

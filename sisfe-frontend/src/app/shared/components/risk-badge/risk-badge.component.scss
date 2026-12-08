@@ -1,0 +1,77 @@
+:host {
+  --color: var(--gris);
+  --fondo-badge: var(--superficie-alt);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--fondo-badge);
+  border: 1px solid color-mix(in srgb, var(--color) 35%, transparent);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.punto {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: var(--color);
+  border-radius: 50%;
+}
+
+:host(.nivel-BAJO) {
+  --color: var(--riesgo-bajo-marca);
+  --fondo-badge: var(--riesgo-bajo-suave);
+  --relleno: var(--riesgo-bajo);
+  --texto-relleno: #fff;
+  --forma: circle(50%);
+}
+
+:host(.nivel-MODERADO) {
+  --color: var(--riesgo-moderado-marca);
+  --fondo-badge: var(--riesgo-moderado-suave);
+  --relleno: var(--riesgo-moderado);
+  --texto-relleno: var(--tinta);
+  --forma: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+:host(.nivel-SEVERO) {
+  --color: var(--riesgo-severo-marca);
+  --fondo-badge: var(--riesgo-severo-suave);
+  --relleno: var(--riesgo-severo);
+  --texto-relleno: var(--tinta);
+  --forma: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+:host(.nivel-CRITICO) {
+  --color: var(--riesgo-critico-marca);
+  --fondo-badge: var(--riesgo-critico-suave);
+  --relleno: var(--riesgo-critico);
+  --texto-relleno: #fff;
+  --forma: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%);
+  color: var(--peligro-oscuro);
+}
+
+:host(.pendiente) {
+  color: var(--gris);
+}
+
+// Modo daltonismo: borde de alto contraste y una forma distinta por nivel
+// ● bajo · ▲ moderado · ◆ severo · ✖ crítico
+:host-context(.modo-daltonismo) {
+  color: var(--texto-relleno, var(--tinta));
+  background: var(--relleno, var(--fondo-badge));
+  border: 2px solid var(--tinta);
+
+  .punto {
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    border-radius: 0;
+    clip-path: var(--forma, circle(50%));
+  }
+}

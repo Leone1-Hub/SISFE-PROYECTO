@@ -1,0 +1,56 @@
+<main class="login">
+  <section class="presentacion">
+    <div class="marca">
+      <span class="logo"><app-icon nombre="grafico" /></span>
+      <span>SISFE</span>
+    </div>
+    <div class="mensaje">
+      <h1>Evaluación del riesgo social, simple y oportuna.</h1>
+      <p>Registre la ficha sociofamiliar por dimensiones, obtenga el nivel de riesgo al instante y dé seguimiento a cada estudiante desde un solo lugar.</p>
+      <ul>
+        <li><app-icon nombre="check" /> Cálculo automático del puntaje por dimensión</li>
+        <li><app-icon nombre="check" /> Semaforización del nivel de riesgo</li>
+        <li><app-icon nombre="check" /> Historial y exportación a Excel</li>
+      </ul>
+    </div>
+    <small>© {{ anio }} Sistema de Información Sociofamiliar y Económica</small>
+  </section>
+
+  <section class="acceso">
+    <app-boton-daltonismo class="accesibilidad" />
+    <form class="formulario" [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+      <div class="encabezado">
+        <span class="logo movil"><app-icon nombre="grafico" /></span>
+        <h2>Bienvenido</h2>
+        <p>Ingrese sus credenciales para continuar.</p>
+      </div>
+
+      @if (error()) {
+        <div class="alerta" role="alert">
+          <app-icon nombre="alerta" />
+          <span>{{ error() }}</span>
+        </div>
+      }
+
+      <app-form-field etiqueta="Correo electrónico" [control]="form.controls.correo" campoId="correo">
+        <input id="correo" class="control" type="email" autocomplete="username" placeholder="correo@ejemplo.com" formControlName="correo" />
+      </app-form-field>
+
+      <app-form-field etiqueta="Contraseña" [control]="form.controls.clave" campoId="clave">
+        <div class="con-accion">
+          <input id="clave" class="control" [type]="verClave() ? 'text' : 'password'" autocomplete="current-password" placeholder="Su contraseña" formControlName="clave" />
+          <button type="button" class="ver" (click)="verClave.set(!verClave())" [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            <app-icon [nombre]="verClave() ? 'ojo-cerrado' : 'ver'" />
+          </button>
+        </div>
+      </app-form-field>
+
+      <button type="button" class="olvido" (click)="olvideClave()">¿Olvidó su contraseña?</button>
+
+      <button class="btn btn-primario btn-bloque" type="submit" [disabled]="ingresando()">
+        {{ ingresando() ? 'Ingresando…' : 'Ingresar al sistema' }}
+        @if (!ingresando()) { <app-icon nombre="derecha" /> }
+      </button>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,45 @@
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Dimensión</th>
+        <th>Avance</th>
+        <th class="derecha">Obtenido</th>
+        <th class="derecha">Máximo</th>
+        @if (editable()) { <th class="no-imprimir"></th> }
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of evaluacion().resultados; track r.letra; let i = $index) {
+        <tr>
+          <td><span class="principal">{{ r.letra }}. {{ r.dimension }}</span></td>
+          <td>
+            <div class="mini-barra"><div [style.width.%]="porcentaje(r.obtenido, r.maximo)"></div></div>
+          </td>
+          <td class="derecha"><strong>{{ r.obtenido }}</strong></td>
+          <td class="derecha">{{ r.maximo }}</td>
+          @if (editable()) {
+            <td class="derecha no-imprimir">
+              <button type="button" class="btn btn-chico" (click)="editar.emit(i)"><app-icon nombre="editar" /> Editar</button>
+            </td>
+          }
+        </tr>
+      }
+      <tr class="total">
+        <td>Total</td>
+        <td></td>
+        <td class="derecha">{{ evaluacion().puntajeTotal }}</td>
+        <td class="derecha">{{ evaluacion().puntajeMaximo }}</td>
+        @if (editable()) { <td class="no-imprimir"></td> }
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<aside class="final" [class]="'final nivel-' + evaluacion().nivel">
+  <span>Puntuación final</span>
+  <strong>{{ evaluacion().puntajeTotal }}</strong>
+  <small>de {{ evaluacion().puntajeMaximo }} puntos · {{ evaluacion().porcentaje }}%</small>
+  <app-risk-badge [nivel]="evaluacion().nivel" [prefijo]="true" />
+  <p>{{ evaluacion().accion }}</p>
+</aside>

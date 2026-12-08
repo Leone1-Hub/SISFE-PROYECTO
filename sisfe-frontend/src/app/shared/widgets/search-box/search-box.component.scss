@@ -1,0 +1,50 @@
+:host {
+  position: relative;
+  display: block;
+  flex: 1 1 320px;
+  min-width: 240px;
+  max-width: 440px;
+}
+
+.lupa {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--gris-claro);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.control {
+  padding-left: 40px;
+  padding-right: 36px;
+  border-radius: 999px;
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.limpiar {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--gris);
+  background: var(--superficie-alt);
+  border: none;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  app-icon {
+    width: 16px;
+    height: 16px;
+  }
+}

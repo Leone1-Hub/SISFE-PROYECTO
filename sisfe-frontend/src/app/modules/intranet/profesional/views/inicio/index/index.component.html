@@ -1,0 +1,39 @@
+<app-page-header etiqueta="Profesional" [titulo]="'Hola, ' + (auth.sesion()?.nombres ?? '')" subtitulo="Aquí tiene el resumen de su trabajo de campo">
+  <a class="btn btn-primario" routerLink="/profesional/fichas/nueva"><app-icon nombre="mas" /> Nueva ficha</a>
+</app-page-header>
+
+<section class="cuadricula-stats tres">
+  <app-stat-card titulo="Total de fichas" [valor]="items().length" icono="ficha" />
+  @for (n of niveles; track n.valor) {
+    <app-stat-card [titulo]="'Riesgo ' + n.etiqueta.toLowerCase()" [valor]="contar(n.valor)" icono="escudo" [tono]="tonos[n.valor]" />
+  }
+  <app-stat-card titulo="En borrador" [valor]="pendientes()" icono="reloj" tono="neutro" />
+</section>
+
+<div class="encabezado-seccion">
+  <app-icon nombre="ficha" />
+  <h3>Historial de fichas</h3>
+</div>
+
+<div class="barra-filtros">
+  <app-search-box placeholder="Buscar por DNI, nombre o institución" [(valor)]="texto" />
+  <select class="control" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" aria-label="Filtrar por nivel de riesgo">
+    <option value="">Todos los niveles</option>
+    @for (n of niveles; track n.valor) {
+      <option [value]="n.valor">Riesgo {{ n.etiqueta.toLowerCase() }}</option>
+    }
+    <option value="PENDIENTE">En borrador</option>
+  </select>
+  <span class="espacio"></span>
+  <button type="button" class="btn btn-exito" (click)="exportar()" [disabled]="exportando() || !items().length">
+    <app-icon nombre="descargar" /> {{ exportando() ? 'Exportando…' : 'Exportar Excel' }}
+  </button>
+</div>
+
+<app-fichas-table
+  [fichas]="filtrados()"
+  rutaBase="/profesional/fichas"
+  [editable]="true"
+  [mensajeVacio]="cargando() ? 'Cargando fichas…' : 'No hay fichas que coincidan con los filtros. Registre una con el botón «Nueva ficha».'"
+  (descartar)="descartar($event)"
+/>

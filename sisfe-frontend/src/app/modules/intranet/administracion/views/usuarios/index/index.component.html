@@ -1,0 +1,70 @@
+<app-page-header etiqueta="Administración" titulo="Gestión de usuarios" subtitulo="Personas con acceso al sistema y su rol">
+  <a class="btn btn-primario" routerLink="/admin/usuarios/nuevo"><app-icon nombre="mas" /> Nuevo usuario</a>
+</app-page-header>
+
+<div class="pestanas" role="tablist">
+  @for (r of roles; track r) {
+    <button type="button" role="tab" [class.activa]="rol() === r" [attr.aria-selected]="rol() === r" (click)="rol.set(r)">
+      {{ r === 'PROFESIONAL' ? 'Profesionales' : 'Administradores' }}
+      <span class="contador">{{ contar(r) }}</span>
+    </button>
+  }
+</div>
+
+<div class="barra-filtros">
+  <app-search-box placeholder="Buscar por nombre, DNI o correo" [(valor)]="texto" />
+</div>
+
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Usuario</th>
+        <th>Contacto</th>
+        <th>Datos profesionales</th>
+        <th>Estado</th>
+        <th class="derecha">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of filtrados(); track u.id) {
+        <tr>
+          <td>
+            <span class="principal">{{ u.nombreCompleto }}</span>
+            <span class="secundario">DNI {{ u.dni }} · {{ etiquetas[u.rol] }}</span>
+          </td>
+          <td>
+            {{ u.correo }}
+            <span class="secundario">{{ u.telefono }}</span>
+          </td>
+          <td>
+            {{ u.especialidad || '—' }}
+            @if (u.colegiatura || u.institucionNombre) {
+              <span class="secundario">{{ u.colegiatura ? 'Colegiatura ' + u.colegiatura : '' }} {{ u.institucionNombre ?? '' }}</span>
+            }
+          </td>
+          <td><span class="estado-punto" [class.inactivo]="!u.activo">{{ u.activo ? 'Activo' : 'Inactivo' }}</span></td>
+          <td>
+            <div class="acciones">
+              <a class="btn btn-chico btn-icono" [routerLink]="['/admin/usuarios', u.id]" aria-label="Editar usuario" title="Editar">
+                <app-icon nombre="editar" />
+              </a>
+              <button type="button" class="btn btn-chico btn-icono" (click)="alternarEstado(u)" [attr.aria-label]="u.activo ? 'Desactivar usuario' : 'Activar usuario'" [title]="u.activo ? 'Desactivar' : 'Activar'">
+                <app-icon nombre="energia" />
+              </button>
+              <button type="button" class="btn btn-chico btn-icono btn-peligro-borde" (click)="eliminar(u)" aria-label="Eliminar usuario" title="Eliminar">
+                <app-icon nombre="eliminar" />
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">
+            <app-empty-state icono="usuarios" [titulo]="cargando() ? 'Cargando usuarios…' : 'Sin usuarios'" [mensaje]="cargando() ? '' : 'No hay usuarios que coincidan con la búsqueda.'" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

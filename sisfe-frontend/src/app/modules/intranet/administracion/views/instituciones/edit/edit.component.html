@@ -1,0 +1,53 @@
+<app-page-header
+  etiqueta="Instituciones educativas"
+  [titulo]="esEdicion ? 'Editar institución' : 'Nueva institución'"
+  subtitulo="Complete los datos solicitados a continuación"
+/>
+
+<form class="tarjeta" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <p class="leyenda-obligatorio">Los campos marcados con <b>*</b> son obligatorios.</p>
+
+  <div class="seccion-form"><app-icon nombre="institucion" />Datos de la institución</div>
+  <div class="rejilla c2">
+    <app-form-field
+      etiqueta="Código modular"
+      campoId="codigoModular"
+      [requerido]="true"
+      [control]="form.controls.codigoModular"
+      [mensajes]="mensajes.codigoModular"
+      [ayuda]="form.controls.codigoModular.pending ? 'Verificando disponibilidad…' : 'Código único asignado por el MINEDU'"
+    >
+      <input id="codigoModular" class="control mayusculas" formControlName="codigoModular" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Nombre / descripción" campoId="nombre" [requerido]="true" [control]="form.controls.nombre">
+      <input id="nombre" class="control" formControlName="nombre" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Dirección" campoId="direccion" [requerido]="true" [control]="form.controls.direccion" class="completo">
+      <input id="direccion" class="control" formControlName="direccion" />
+    </app-form-field>
+  </div>
+
+  <div class="seccion-form"><app-icon nombre="telefono" />Contacto</div>
+  <div class="rejilla c3">
+    <app-form-field etiqueta="Nombre del contacto" campoId="contacto" [requerido]="true" [control]="form.controls.contacto">
+      <input id="contacto" class="control" formControlName="contacto" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Teléfono" campoId="telefono" [requerido]="true" [control]="form.controls.telefono" [mensajes]="mensajes.telefono" ayuda="9 dígitos">
+      <input id="telefono" class="control" appSoloNumeros maxlength="9" formControlName="telefono" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Correo electrónico" campoId="correo" [requerido]="true" [control]="form.controls.correo" [mensajes]="mensajes.correo">
+      <input id="correo" class="control" type="email" formControlName="correo" />
+    </app-form-field>
+  </div>
+
+  <div class="barra-acciones">
+    <a class="btn" routerLink="/admin/instituciones">Cancelar</a>
+    <button class="btn btn-primario" type="submit" [disabled]="guardando() || cargando()">
+      <app-icon nombre="guardar" /> {{ guardando() ? 'Guardando…' : 'Guardar' }}
+    </button>
+  </div>
+</form>

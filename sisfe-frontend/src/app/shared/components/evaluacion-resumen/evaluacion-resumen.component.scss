@@ -1,0 +1,111 @@
+@use 'variables' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 20px;
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-barra {
+  width: 130px;
+  height: 12px;
+  overflow: hidden;
+  background: var(--superficie-alt);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+
+  div {
+    height: 100%;
+    background: var(--primario);
+    border-radius: 999px;
+  }
+}
+
+.total td {
+  font-weight: 800;
+  color: var(--tinta);
+  background: var(--superficie-alt);
+}
+
+.final {
+  --color: var(--primario);
+  --patron: none;
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 18px 22px;
+  text-align: center;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-sm);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background-color: var(--color);
+    background-image: var(--patron);
+    box-shadow: inset 0 -1px 0 var(--contorno-relleno);
+  }
+
+  > span {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--gris);
+  }
+
+  strong {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--tinta);
+  }
+
+  small {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--texto);
+  }
+
+  &.nivel-BAJO {
+    --color: var(--riesgo-bajo);
+    --patron: var(--patron-bajo);
+  }
+
+  &.nivel-MODERADO {
+    --color: var(--riesgo-moderado);
+    --patron: var(--patron-moderado);
+  }
+
+  &.nivel-SEVERO {
+    --color: var(--riesgo-severo);
+    --patron: var(--patron-severo);
+  }
+
+  &.nivel-CRITICO {
+    --color: var(--riesgo-critico);
+    --patron: var(--patron-critico);
+  }
+}
+
+:host-context(.modo-daltonismo) .final::before {
+  height: 12px;
+}

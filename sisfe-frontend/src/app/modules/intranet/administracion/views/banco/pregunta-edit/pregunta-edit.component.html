@@ -1,0 +1,68 @@
+<app-page-header
+  etiqueta="Banco de preguntas"
+  [titulo]="esEdicion ? 'Editar pregunta' : 'Nueva pregunta'"
+  subtitulo="Configure el enunciado y las alternativas de respuesta con su puntaje"
+/>
+
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <section class="tarjeta bloque">
+    <div class="tarjeta-titulo"><span class="paso">1</span><h3>Definición de la pregunta</h3></div>
+    <div class="rejilla c3">
+      <app-form-field etiqueta="Dimensión" campoId="dimensionId" [requerido]="true" [control]="form.controls.dimensionId" [mensajes]="{ min: 'Seleccione la dimensión', required: 'Seleccione la dimensión' }" class="ancho2">
+        <select id="dimensionId" class="control" formControlName="dimensionId">
+          <option [ngValue]="0">Seleccionar</option>
+          @for (d of dimensiones(); track d.id) {
+            <option [ngValue]="d.id">{{ d.letra }}. {{ d.nombre }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field etiqueta="Puntaje máximo" campoId="maximo" ayuda="Se calcula con las alternativas">
+        <input id="maximo" class="control" readonly [value]="maximo() + ' puntos'" />
+      </app-form-field>
+
+      <app-form-field etiqueta="Enunciado de la pregunta" campoId="enunciado" [requerido]="true" [control]="form.controls.enunciado" [mensajes]="{ required: 'Ingrese el enunciado' }" class="completo">
+        <textarea id="enunciado" class="control" rows="2" formControlName="enunciado"></textarea>
+      </app-form-field>
+    </div>
+  </section>
+
+  <section class="tarjeta bloque">
+    <div class="tarjeta-titulo">
+      <span class="paso">2</span>
+      <h3>Alternativas de respuesta</h3>
+      <span class="espacio"></span>
+      <small>Mínimo {{ minimo }} alternativas. A mayor puntaje, mayor riesgo.</small>
+    </div>
+
+    <div class="fila encabezado" aria-hidden="true">
+      <span>#</span><span>Texto de la alternativa <b>*</b></span><span>Puntaje <b>*</b></span><span></span>
+    </div>
+
+    <div formArrayName="alternativas">
+      @for (grupo of alternativas.controls; track grupo; let i = $index) {
+        <div class="fila" [formGroupName]="i">
+          <span class="indice">{{ i + 1 }}</span>
+          <app-form-field [control]="grupo.controls['texto']" [mensajes]="{ required: 'Complete el texto' }">
+            <input class="control" formControlName="texto" [attr.aria-label]="'Texto de la alternativa ' + (i + 1)" />
+          </app-form-field>
+          <app-form-field [control]="grupo.controls['puntaje']" [mensajes]="{ required: 'Requerido', min: 'Mínimo 0' }">
+            <input class="control" type="number" min="0" max="100" formControlName="puntaje" [attr.aria-label]="'Puntaje de la alternativa ' + (i + 1)" />
+          </app-form-field>
+          <button type="button" class="btn btn-chico btn-icono btn-fantasma" (click)="quitar(i)" [disabled]="alternativas.length <= minimo" [attr.aria-label]="'Quitar alternativa ' + (i + 1)">
+            <app-icon nombre="cerrar" />
+          </button>
+        </div>
+      }
+    </div>
+
+    <button type="button" class="btn btn-chico agregar" (click)="agregar()"><app-icon nombre="mas" /> Agregar alternativa</button>
+  </section>
+
+  <div class="barra-acciones">
+    <a class="btn" routerLink="/admin/banco">Cancelar</a>
+    <button class="btn btn-primario" type="submit" [disabled]="guardando() || cargando()">
+      <app-icon nombre="guardar" /> {{ guardando() ? 'Guardando…' : 'Guardar' }}
+    </button>
+  </div>
+</form>

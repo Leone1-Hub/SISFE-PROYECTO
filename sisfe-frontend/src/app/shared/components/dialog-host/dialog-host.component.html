@@ -1,0 +1,25 @@
+@if (dialog.activo(); as d) {
+  <div class="velo" (click)="dialog.cerrar('cancelar')"></div>
+  <div class="dialogo" role="dialog" aria-modal="true" [attr.aria-label]="d.titulo">
+    <div class="icono" [class]="'icono ' + d.tipo">
+      <app-icon [nombre]="iconos[d.tipo]" />
+    </div>
+    <h3>{{ d.titulo }}</h3>
+    <p>{{ d.mensaje }}</p>
+    @if (d.detalle) {
+      <p class="detalle">{{ d.detalle }}</p>
+    }
+    <div class="acciones">
+      @for (boton of d.botones; track boton.valor; let ultimo = $last) {
+        <button
+          type="button"
+          [class]="'btn btn-' + (boton.estilo ?? 'secundario')"
+          [attr.autofocus]="ultimo ? '' : null"
+          (click)="dialog.cerrar(boton.valor)"
+        >
+          {{ boton.texto }}
+        </button>
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,9 @@
+@for (n of niveles(); track n.nivel) {
+  <div class="fila">
+    <app-risk-badge [nivel]="n.nivel" />
+    <div class="barra" [attr.aria-label]="n.etiqueta + ': ' + n.porcentaje + '%'">
+      <div class="relleno" [class]="'relleno nivel-' + n.nivel" [style.width.%]="n.porcentaje"></div>
+    </div>
+    <span class="valor"><strong>{{ n.total }}</strong> · {{ n.porcentaje }}%</span>
+  </div>
+}

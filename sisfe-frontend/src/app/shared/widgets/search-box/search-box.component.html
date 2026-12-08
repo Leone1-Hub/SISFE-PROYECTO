@@ -1,0 +1,14 @@
+<app-icon nombre="buscar" class="lupa" />
+<input
+  type="search"
+  class="control"
+  [placeholder]="placeholder()"
+  [attr.aria-label]="placeholder()"
+  [value]="valor()"
+  (input)="valor.set($any($event.target).value)"
+/>
+@if (valor()) {
+  <button type="button" class="limpiar" (click)="valor.set('')" aria-label="Limpiar búsqueda">
+    <app-icon nombre="cerrar" />
+  </button>
+}

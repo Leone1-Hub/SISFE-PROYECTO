@@ -1,0 +1,104 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    background: var(--superficie-alt);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  app-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.btn-primario {
+  color: #fff;
+  background: var(--primario);
+  border-color: var(--primario);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+
+  &:hover {
+    background: var(--primario-oscuro);
+  }
+}
+
+.btn-peligro {
+  color: #fff;
+  background: var(--peligro);
+  border-color: var(--peligro);
+
+  &:hover {
+    background: var(--peligro-oscuro);
+  }
+}
+
+.btn-peligro-borde {
+  color: var(--peligro);
+  border-color: var(--peligro-borde);
+
+  &:hover {
+    background: var(--peligro-suave);
+  }
+}
+
+.btn-exito {
+  color: var(--exito-oscuro);
+  border-color: var(--exito-borde);
+
+  &:hover {
+    background: var(--exito-suave);
+  }
+}
+
+.btn-fantasma {
+  border-color: transparent;
+  background: transparent;
+
+  &:hover {
+    background: var(--superficie-alt);
+  }
+}
+
+.btn-chico {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+
+  app-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.btn-icono {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+.btn-bloque {
+  width: 100%;
+  height: 50px;
+  font-size: 16px;
+}

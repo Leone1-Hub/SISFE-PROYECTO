@@ -1,0 +1,72 @@
+.pila {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--primario);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  animation: deslizar 0.2s ease-out;
+
+  span {
+    flex: 1;
+  }
+
+  > app-icon {
+    color: var(--primario);
+  }
+
+  &.exito {
+    border-left-color: var(--exito);
+
+    > app-icon {
+      color: var(--exito);
+    }
+  }
+
+  &.error {
+    border-left-color: var(--peligro);
+
+    > app-icon {
+      color: var(--peligro);
+    }
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    color: var(--gris);
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    app-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+@keyframes deslizar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

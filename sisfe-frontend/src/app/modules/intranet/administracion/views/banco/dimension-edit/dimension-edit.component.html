@@ -1,0 +1,30 @@
+<app-page-header
+  etiqueta="Banco de preguntas"
+  [titulo]="esEdicion ? 'Editar dimensión' : 'Nueva dimensión'"
+  subtitulo="Las dimensiones agrupan las preguntas de la ficha de evaluación"
+/>
+
+<form class="tarjeta" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <p class="leyenda-obligatorio">Los campos marcados con <b>*</b> son obligatorios.</p>
+
+  <div class="rejilla c3">
+    <app-form-field etiqueta="Nombre" campoId="nombre" [requerido]="true" [control]="form.controls.nombre" [mensajes]="{ required: 'Ingrese el nombre de la dimensión' }" class="ancho2">
+      <input id="nombre" class="control" formControlName="nombre" placeholder="Ej. Factores protectores" />
+    </app-form-field>
+
+    <app-form-field etiqueta="N.º de orden" campoId="orden" ayuda="Se asigna automáticamente">
+      <input id="orden" class="control" readonly [value]="orden()" />
+    </app-form-field>
+
+    <app-form-field etiqueta="Descripción" campoId="descripcion" [requerido]="true" [control]="form.controls.descripcion" [mensajes]="{ required: 'Ingrese la descripción' }" class="completo">
+      <textarea id="descripcion" class="control" rows="3" formControlName="descripcion"></textarea>
+    </app-form-field>
+  </div>
+
+  <div class="barra-acciones">
+    <a class="btn" routerLink="/admin/banco">Cancelar</a>
+    <button class="btn btn-primario" type="submit" [disabled]="guardando() || cargando()">
+      <app-icon nombre="guardar" /> {{ guardando() ? 'Guardando…' : 'Guardar' }}
+    </button>
+  </div>
+</form>

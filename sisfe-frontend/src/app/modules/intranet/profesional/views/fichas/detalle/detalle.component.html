@@ -1,0 +1,87 @@
+@if (ficha(); as f) {
+  <app-page-header
+    etiqueta="Expediente"
+    [titulo]="'Ficha N.º ' + f.id"
+    [subtitulo]="'Registrada el ' + (f.fechaFinalizacion ?? f.fechaRegistro | fecha) + ' por ' + f.profesional"
+  >
+    <span titulo-extra><app-risk-badge [nivel]="f.evaluacion?.nivel" [prefijo]="true" /></span>
+    <a class="btn" [routerLink]="rutaRetorno()"><app-icon nombre="izquierda" /> Volver</a>
+    <button type="button" class="btn btn-primario" (click)="imprimir()"><app-icon nombre="imprimir" /> Imprimir / PDF</button>
+  </app-page-header>
+
+  <div class="encabezado-impresion">
+    <strong>SISFE · Ficha Socio Familiar de Evaluación de Riesgo Social</strong>
+    <span>Ficha N.º {{ f.id }} · {{ f.fechaFinalizacion ?? f.fechaRegistro | fecha }}</span>
+  </div>
+
+  <section class="cuadricula-stats">
+    <app-stat-card titulo="Puntaje total" [valor]="(f.evaluacion?.puntajeTotal ?? '—') + ''" icono="grafico" [detalle]="'de ' + (f.evaluacion?.puntajeMaximo ?? 0) + ' puntos'" />
+    <app-stat-card titulo="Edad del estudiante" [valor]="f.estudiante.edad !== null && f.estudiante.edad !== undefined ? f.estudiante.edad + ' años' : '—'" icono="usuario" tono="neutro" />
+    <app-stat-card titulo="Integrantes del hogar" [valor]="f.integrantes.length" icono="familia" tono="neutro" [detalle]="'S/ ' + ingresoFamiliar().toFixed(2) + ' mensuales'" />
+    <app-stat-card titulo="Institución" [valor]="f.institucion ?? '—'" icono="institucion" tono="neutro" class="texto-largo" />
+  </section>
+
+  <section class="tarjeta">
+    <div class="seccion-form"><app-icon nombre="usuario" />1. Datos personales y contacto</div>
+    <dl class="datos">
+      <div><dt>Estudiante</dt><dd>{{ nombre() }}</dd></div>
+      <div><dt>DNI</dt><dd>{{ f.estudiante.dni || '—' }}</dd></div>
+      <div><dt>Fecha de nacimiento</dt><dd>{{ f.estudiante.fechaNacimiento | fecha }}</dd></div>
+      <div><dt>Sexo</dt><dd>{{ f.estudiante.sexo || '—' }}</dd></div>
+      <div><dt>Nivel educativo</dt><dd>{{ f.estudiante.nivelEducativo || '—' }}</dd></div>
+      <div><dt>Teléfono</dt><dd>{{ f.estudiante.telefono || '—' }}</dd></div>
+      <div class="ancho"><dt>Dirección</dt><dd>{{ f.estudiante.direccion || '—' }}</dd></div>
+    </dl>
+
+    <div class="seccion-form"><app-icon nombre="familia" />2. Estructura familiar</div>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr><th>Nombre</th><th>Parentesco</th><th>Edad</th><th>Ocupación</th><th class="derecha">Ingresos</th></tr>
+        </thead>
+        <tbody>
+          @for (m of f.integrantes; track $index) {
+            <tr>
+              <td class="principal">{{ m.nombre }}</td>
+              <td>{{ m.parentesco }}</td>
+              <td>{{ m.edad ?? '—' }}</td>
+              <td>{{ m.ocupacion || '—' }}</td>
+              <td class="derecha">{{ m.ingresos !== null ? 'S/ ' + m.ingresos : '—' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5"><app-empty-state icono="familia" titulo="Sin integrantes registrados" /></td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (f.evaluacion; as evaluacion) {
+      <div class="seccion-form"><app-icon nombre="grafico" />3. Resultado de la evaluación</div>
+      <app-evaluacion-resumen [evaluacion]="evaluacion" />
+    }
+
+    <div class="seccion-form"><app-icon nombre="banco" />4. Respuestas por dimensión</div>
+    @for (g of grupos(); track g.titulo) {
+      <div class="dimension">
+        <div class="cabecera-dimension">
+          <strong>{{ g.titulo }}</strong>
+          <span>{{ g.obtenido }} / {{ g.maximo }} pts</span>
+        </div>
+        @for (r of g.respuestas; track $index) {
+          <div class="respuesta">
+            <span>{{ r.pregunta }}</span>
+            <strong>{{ r.alternativa }} <small>({{ r.puntaje }})</small></strong>
+          </div>
+        }
+      </div>
+    }
+  </section>
+} @else if (error()) {
+  <div class="tarjeta">
+    <app-empty-state icono="alerta" titulo="No se encontró la ficha" [mensaje]="error()">
+      <a class="btn" [routerLink]="rutaRetorno()">Volver al listado</a>
+    </app-empty-state>
+  </div>
+} @else {
+  <div class="tarjeta"><app-empty-state icono="reloj" titulo="Cargando expediente…" /></div>
+}

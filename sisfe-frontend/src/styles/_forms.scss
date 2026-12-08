@@ -1,0 +1,138 @@
+@use 'variables' as *;
+
+.rejilla {
+  display: grid;
+  gap: 18px 22px;
+
+  &.c2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &.c3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ancho2 {
+    grid-column: span 2;
+  }
+
+  .completo {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: $tablet) {
+    &.c2,
+    &.c3 {
+      grid-template-columns: 1fr;
+    }
+
+    .ancho2 {
+      grid-column: auto;
+    }
+  }
+}
+
+.control {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primario);
+    box-shadow: 0 0 0 4px var(--primario-suave);
+  }
+
+  &[readonly] {
+    color: var(--gris);
+    background: var(--superficie-alt);
+    border-style: dashed;
+  }
+
+  &.invalido {
+    border-color: var(--peligro);
+    box-shadow: 0 0 0 3px var(--peligro-suave);
+  }
+}
+
+textarea.control {
+  height: auto;
+  min-height: 92px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+select.control {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.con-accion {
+  position: relative;
+
+  .control {
+    padding-right: 48px;
+  }
+
+  .accion {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+  }
+}
+
+.seccion-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 16px;
+  padding-bottom: 10px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--tinta);
+  border-bottom: 1px solid var(--borde);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  app-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--primario);
+  }
+}
+
+.barra-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.leyenda-obligatorio {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  background: var(--superficie-alt);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  color: var(--gris);
+
+  b {
+    color: var(--peligro);
+  }
+}

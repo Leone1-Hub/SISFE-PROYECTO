@@ -1,0 +1,69 @@
+<app-page-header etiqueta="Configuración" titulo="Banco de preguntas" subtitulo="Dimensiones de evaluación, preguntas y alternativas con su puntaje">
+  <a class="btn" routerLink="/admin/banco/dimension/nueva"><app-icon nombre="capas" /> Nueva dimensión</a>
+  <a class="btn btn-primario" routerLink="/admin/banco/pregunta/nueva"><app-icon nombre="mas" /> Nueva pregunta</a>
+</app-page-header>
+
+<div class="barra-filtros">
+  <app-search-box placeholder="Buscar dimensión o pregunta" [(valor)]="texto" />
+  <span class="espacio"></span>
+  <small>{{ items().length }} dimensiones · {{ totalPreguntas() }} preguntas</small>
+</div>
+
+@for (d of filtrados(); track d.id) {
+  <section class="dimension">
+    <header>
+      <button type="button" class="alternar" (click)="alternar(d.id)" [attr.aria-expanded]="!colapsadas().has(d.id)">
+        <span class="letra">{{ d.letra }}</span>
+        <span class="textos">
+          <strong>{{ d.nombre }}</strong>
+          <small>{{ d.descripcion }}</small>
+        </span>
+        <span class="chip">{{ d.preguntas.length }} preguntas · máx. {{ d.puntajeMaximo }} pts</span>
+        <app-icon nombre="abajo" class="flecha" [class.girada]="colapsadas().has(d.id)" />
+      </button>
+      <div class="acciones">
+        <a class="btn btn-chico btn-icono" [routerLink]="['/admin/banco/dimension', d.id]" aria-label="Editar dimensión" title="Editar dimensión">
+          <app-icon nombre="editar" />
+        </a>
+        <button type="button" class="btn btn-chico btn-icono btn-peligro-borde" (click)="eliminarDimension(d)" aria-label="Eliminar dimensión" title="Eliminar dimensión">
+          <app-icon nombre="eliminar" />
+        </button>
+      </div>
+    </header>
+
+    @if (!colapsadas().has(d.id)) {
+      <ol class="preguntas">
+        @for (p of d.preguntas; track p.id; let n = $index) {
+          <li>
+            <span class="numero">{{ n + 1 }}</span>
+            <div class="cuerpo">
+              <span class="enunciado">{{ p.enunciado }}</span>
+              <div class="alternativas">
+                @for (a of p.alternativas; track a.id) {
+                  <span class="alternativa">{{ a.texto }} <b>{{ a.puntaje }}</b></span>
+                }
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="btn btn-chico btn-icono btn-fantasma" [routerLink]="['/admin/banco/pregunta', p.id]" aria-label="Editar pregunta" title="Editar pregunta">
+                <app-icon nombre="editar" />
+              </a>
+              <button type="button" class="btn btn-chico btn-icono btn-fantasma peligro" (click)="eliminarPregunta(p)" aria-label="Eliminar pregunta" title="Eliminar pregunta">
+                <app-icon nombre="eliminar" />
+              </button>
+            </div>
+          </li>
+        } @empty {
+          <li class="sin-preguntas">
+            Esta dimensión todavía no tiene preguntas.
+            <a [routerLink]="['/admin/banco/pregunta/nueva']" [queryParams]="{ dimension: d.id }">Agregar la primera</a>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+} @empty {
+  <div class="tarjeta">
+    <app-empty-state icono="banco" [titulo]="cargando() ? 'Cargando banco…' : 'Sin dimensiones'" [mensaje]="cargando() ? '' : 'Registre una dimensión para empezar a construir la ficha.'" />
+  </div>
+}

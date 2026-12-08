@@ -1,0 +1,78 @@
+@use 'variables' as *;
+
+.columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tarjeta + .tarjeta {
+    margin-top: 0;
+  }
+
+  app-risk-distribution {
+    flex: 1;
+  }
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.accesos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acceso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover {
+    background: var(--primario-suave);
+    border-color: var(--primario-borde);
+  }
+
+  > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  strong {
+    color: var(--tinta);
+  }
+
+  small {
+    font-size: 14.5px;
+  }
+
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--primario);
+    background: var(--primario-suave);
+    border-radius: 10px;
+  }
+
+  .flecha {
+    width: 18px;
+    height: 18px;
+    color: var(--gris-claro);
+  }
+}

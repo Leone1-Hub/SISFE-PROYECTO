@@ -1,0 +1,48 @@
+.encabezado-paso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borde);
+
+  h2 {
+    font-size: 19px;
+  }
+}
+
+.contador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+
+  span {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--primario-oscuro);
+  }
+}
+
+.progreso {
+  width: 160px;
+  height: 10px;
+  overflow: hidden;
+  background: var(--primario-suave);
+  border-radius: 999px;
+
+  div {
+    height: 100%;
+    background: var(--primario);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+}
+
+.cargando {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--gris);
+}
